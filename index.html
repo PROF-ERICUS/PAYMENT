@@ -60,28 +60,36 @@
 
     function payWithPaystack(e) {
       e.preventDefault();
+      
+      const userName = document.getElementById("name").value.trim();
+      const amount = document.getElementById("amount").value;
+      const currency = document.getElementById("currency").value;
+
+      if (!userName || !amount) {
+        alert("⚠️ Please enter your name and amount.");
+        return;
+      }
+
+      // NEW: Generate email automatically from the name
+      const generatedEmail = userName.replace(/\s+/g, '.').toLowerCase() + "@ericus-pay.com";
+
       let handler = PaystackPop.setup({
         key: "pk_live_a041630bf628bdf36bca3d2dcae2c309ce6216c1", // replace with your public key
-        email: "dummy@example.com", // email is required but won’t show
-        amount: document.getElementById("amount").value * 100,
-        currency: document.getElementById("currency").value,
+        email: generatedEmail, // NEW: auto-generated email
+        amount: amount * 100,
+        currency: currency,
         ref: "REF" + Math.floor((Math.random() * 1000000000) + 1),
         metadata: {
           custom_fields: [
-            { display_name: "Customer Name", variable_name: "customer_name", value: document.getElementById("name").value }
+            { display_name: "Customer Name", variable_name: "customer_name", value: userName },
+            { display_name: "Generated Email", variable_name: "customer_email", value: generatedEmail } // NEW
           ]
         },
         callback: function(response) {
-          const userName = document.getElementById("name").value;
-          const amount = document.getElementById("amount").value;
-          const currency = document.getElementById("currency").value;
-          window.location.href = `success.html?name=${encodeURIComponent(userName)}&amount=${amount}&currency=${currency}&ref=${response.reference}`;
+          window.location.href = `success.html?name=${encodeURIComponent(userName)}&amount=${amount}&currency=${currency}&ref=${response.reference}&email=${encodeURIComponent(generatedEmail)}`;
         },
         onClose: function() {
-          const userName = document.getElementById("name").value;
-          const amount = document.getElementById("amount").value;
-          const currency = document.getElementById("currency").value;
-          window.location.href = `failed.html?name=${encodeURIComponent(userName)}&amount=${amount}&currency=${currency}`;
+          window.location.href = `failed.html?name=${encodeURIComponent(userName)}&amount=${amount}&currency=${currency}&email=${encodeURIComponent(generatedEmail)}`;
         }
       });
       handler.openIframe();
