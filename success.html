@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Payment Successful</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-green-50 flex flex-col min-h-screen">
+
+  <!-- Header -->
+  <header class="bg-blue-700 text-white text-center py-4 shadow-md">
+    <h1 class="text-2xl font-bold">Prof Ericus Payment Portal</h1>
+  </header>
+
+  <!-- Main -->
+  <main class="flex-grow flex items-center justify-center p-4">
+    <div class="bg-white shadow-xl rounded-2xl p-8 w-full max-w-md text-center">
+      <h1 class="text-3xl font-extrabold text-green-600 mb-4">✅ Payment Successful!</h1>
+      <p class="text-lg text-gray-700 mb-6">Thank you for your payment.</p>
+
+      <div id="details" class="space-y-3 text-gray-800 font-medium text-left"></div>
+
+      <div class="mt-8">
+        <a href="index.html" class="bg-blue-600 text-white px-6 py-3 rounded-xl font-semibold hover:bg-blue-700 transition">
+          Make Another Payment
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-3">
+    <p class="text-sm">Powered by Prof Ericus</p>
+  </footer>
+
+  <script>
+    const urlParams = new URLSearchParams(window.location.search);
+    const name = urlParams.get('name');
+    const amount = urlParams.get('amount');
+    const currency = urlParams.get('currency');
+    const ref = urlParams.get('ref');
+
+    document.getElementById("details").innerHTML = `
+      <p><strong>Name:</strong> ${name}</p>
+      <p><strong>Amount Paid:</strong> ${amount} ${currency}</p>
+      <p><strong>Reference:</strong> ${ref}</p>
+    `;
+  </script>
+</body>
+</html>
